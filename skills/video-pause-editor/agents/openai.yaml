@@ -1,0 +1,7 @@
+interface:
+  display_name: "Video Pause Editor"
+  short_description: "Cut pauses without swallowing words"
+  default_prompt: "Use $video-pause-editor to remove breaths and long pauses from this video without swallowing any words."
+
+policy:
+  allow_implicit_invocation: true

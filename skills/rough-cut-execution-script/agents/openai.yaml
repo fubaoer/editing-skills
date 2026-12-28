@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rough Cut Execution Script"
+  short_description: "Confirmation-gated transcript to rough-cut script"
+  default_prompt: "Use $rough-cut-execution-script to analyze my long transcript and generate a draft rough-cut execution script with confirmation notes."

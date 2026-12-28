@@ -1,0 +1,2142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>毕跃森采访粗剪评审</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f5f5;
+      --surface: #ffffff;
+      --surface-2: #e9efef;
+      --text: #172628;
+      --muted: #627377;
+      --line: #d5dfe1;
+      --line-strong: #b9c8ca;
+      --accent: #0c6e68;
+      --accent-soft: #dbeeec;
+      --pass: #19704b;
+      --pass-soft: #e1f2e9;
+      --revise: #9a5b0b;
+      --revise-soft: #faecd6;
+      --danger: #a9363f;
+      --danger-soft: #f8e4e6;
+      --focus: #0b6ac2;
+      --shadow: 0 1px 2px rgb(18 37 40 / 7%), 0 8px 24px rgb(18 37 40 / 5%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #11191a;
+        --surface: #182224;
+        --surface-2: #202e30;
+        --text: #e7efef;
+        --muted: #99abad;
+        --line: #2d3c3e;
+        --line-strong: #435558;
+        --accent: #5cc7bd;
+        --accent-soft: #163d3b;
+        --pass: #72d4a4;
+        --pass-soft: #183a2b;
+        --revise: #edba69;
+        --revise-soft: #432f16;
+        --danger: #ff9ba3;
+        --danger-soft: #4a2327;
+        --focus: #79b8ff;
+        --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 18%);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    .shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .topbar-inner,
+    .workspace,
+    .footer-inner {
+      width: min(1440px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(360px, 620px) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .title-group {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-area {
+      min-width: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--surface-2);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width 180ms ease;
+    }
+
+    .top-actions,
+    .footer-actions,
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .top-actions {
+      justify-content: flex-end;
+    }
+
+    .btn {
+      min-height: 38px;
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary {
+        color: #082320;
+      }
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary:hover {
+        color: #082320;
+      }
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn-danger {
+      border-color: var(--line-strong);
+      color: var(--danger);
+    }
+
+    .btn:focus-visible,
+    .review-btn:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .workspace {
+      padding: 24px 0 36px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--line);
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .metric-value {
+      margin-top: 2px;
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      min-height: 34px;
+      padding: 6px 11px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      border-color: var(--line-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .save-state {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .review-table col.col-segment {
+      width: 150px;
+    }
+
+    .review-table col.col-goal {
+      width: 290px;
+    }
+
+    .review-table col.col-target {
+      width: auto;
+    }
+
+    .review-table col.col-source {
+      width: 260px;
+    }
+
+    .review-table col.col-review {
+      width: 210px;
+    }
+
+    .review-table thead th {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .review-table tbody tr.data-row {
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 0 0 0 transparent;
+      transition: background 150ms ease, box-shadow 150ms ease;
+    }
+
+    .review-table tbody tr.data-row:last-child {
+      border-bottom: 0;
+    }
+
+    .review-table tbody tr.data-row[data-review="pass"] {
+      box-shadow: inset 3px 0 0 var(--pass);
+    }
+
+    .review-table tbody tr.data-row[data-review="revise"] {
+      box-shadow: inset 3px 0 0 var(--revise);
+    }
+
+    .review-table tbody tr.data-row:hover {
+      background: color-mix(in srgb, var(--surface-2) 48%, transparent);
+    }
+
+    .review-table td {
+      padding: 14px;
+      vertical-align: top;
+    }
+
+    .review-table td.cell-goal {
+      background: color-mix(in srgb, var(--accent-soft) 42%, transparent);
+    }
+
+    .review-table tr.group-row {
+      border-top: 8px solid var(--bg);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .review-table tr.group-row:first-child {
+      border-top: 0;
+    }
+
+    .review-table tr.group-row th {
+      padding: 9px 14px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .segment-title {
+      font-weight: 500;
+    }
+
+    .segment-meta {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .speaker {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    .script-original {
+      font-weight: 500;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .purpose {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .purpose strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .draft-status {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--revise-soft);
+      color: var(--revise);
+      font-size: 12px;
+    }
+
+    .draft-status.pass {
+      background: var(--pass-soft);
+      color: var(--pass);
+    }
+
+    .target-copy {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .target-copy.mismatch {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .compare-state {
+      display: inline-block;
+      margin-bottom: 7px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--pass-soft);
+      color: var(--pass);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .compare-state.mismatch {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .compare-state.no-source {
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .compare-state.accepted {
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    .diff-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .diff-note.mismatch {
+      color: var(--danger);
+    }
+
+    .diff-note p {
+      margin: 0 0 4px;
+    }
+
+    .diff-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .visual-label {
+      display: inline-block;
+      margin-bottom: 7px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    details {
+      margin-top: 9px;
+    }
+
+    summary {
+      width: fit-content;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .source-detail {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .source-detail p {
+      margin: 0 0 7px;
+    }
+
+    .source-detail p:last-child {
+      margin-bottom: 0;
+    }
+
+    .source-detail strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .audio-preview-panel {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+    }
+
+    .audio-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .preview-policy {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--revise-soft);
+      color: var(--revise);
+      font-size: 11px;
+    }
+
+    .preview-policy.optional {
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .audio-preview-item + .audio-preview-item {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+    }
+
+    .audio-preview-label {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .audio-preview-item audio {
+      display: block;
+      width: 100%;
+      height: 34px;
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: 12px;
+    }
+
+    .review-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .review-btn {
+      min-height: 38px;
+      padding: 7px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .review-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .review-btn[data-choice="pass"][aria-pressed="true"] {
+      border-color: var(--pass);
+      background: var(--pass);
+      color: #ffffff;
+    }
+
+    .review-btn[data-choice="revise"][aria-pressed="true"] {
+      border-color: var(--revise);
+      background: var(--revise);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .review-btn[data-choice="pass"][aria-pressed="true"],
+      .review-btn[data-choice="revise"][aria-pressed="true"] {
+        color: #101a1b;
+      }
+    }
+
+    .comment-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .comment-wrap.visible {
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 94px;
+      resize: vertical;
+      padding: 9px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .comment-warning {
+      display: none;
+      margin-top: 5px;
+      color: var(--danger);
+      font-size: 12px;
+    }
+
+    .comment-warning.visible {
+      display: block;
+    }
+
+    .review-note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 48px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .status-copy {
+      min-width: 0;
+    }
+
+    .status-title {
+      font-weight: 500;
+    }
+
+    .status-hint {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+    }
+
+    .notice {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      max-width: min(380px, calc(100% - 40px));
+      padding: 10px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--surface);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .notice.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1120px) {
+      .topbar-inner {
+        grid-template-columns: 1fr auto;
+      }
+
+      .progress-area {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .review-table col.col-segment {
+        width: 132px;
+      }
+
+      .review-table col.col-goal {
+        width: 230px;
+      }
+
+      .review-table col.col-source {
+        width: 220px;
+      }
+
+      .review-table col.col-review {
+        width: 190px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar-inner,
+      .workspace,
+      .footer-inner {
+        width: min(100% - 24px, 760px);
+      }
+
+      .topbar-inner {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .progress-area {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .summary-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .table-wrap {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .review-table,
+      .review-table tbody,
+      .review-table tr,
+      .review-table td,
+      .review-table th {
+        display: block;
+        width: 100%;
+      }
+
+      .review-table colgroup,
+      .review-table thead {
+        display: none;
+      }
+
+      .review-table tr.group-row {
+        margin: 18px 0 8px;
+        border: 0;
+        background: transparent;
+      }
+
+      .review-table tr.group-row:first-child {
+        margin-top: 0;
+      }
+
+      .review-table tr.group-row th {
+        padding: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .review-table tr.data-row {
+        margin-bottom: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: none;
+      }
+
+      .review-table tr.data-row[data-review="pass"] {
+        border-left: 3px solid var(--pass);
+      }
+
+      .review-table tr.data-row[data-review="revise"] {
+        border-left: 3px solid var(--revise);
+      }
+
+      .review-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .review-table td:last-child {
+        border-bottom: 0;
+      }
+
+      .review-table td::before {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        content: attr(data-label);
+        font-size: 12px;
+      }
+
+      .review-table td.cell-goal::before {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .review-table td.cell-segment::before,
+      .review-table td.cell-review::before {
+        display: none;
+      }
+
+      .review-buttons {
+        margin-bottom: 8px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-actions,
+      .footer-actions,
+      .status-bar,
+      .footer-inner {
+        align-items: stretch;
+      }
+
+      .top-actions .btn,
+      .footer-actions .btn,
+      .status-bar .btn {
+        flex: 1 1 auto;
+      }
+
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .review-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="title-group">
+          <h1>毕跃森采访粗剪评审</h1>
+          <div class="subtitle">已应用上一轮反馈；请继续核对脚本原话与生成口播</div>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-meta">
+            <span>评审进度</span>
+            <span id="progressText" class="progress-text">0 / 21</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="评审进度" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="submitButton" class="btn btn-primary" type="button">提交给 Codex</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="summary-strip" aria-label="评审概况">
+        <div class="metric">
+          <div class="metric-label">已评审</div>
+          <div id="reviewedMetric" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">通过</div>
+          <div id="passMetric" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">需修改</div>
+          <div id="reviseMetric" class="metric-value">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">待审</div>
+          <div id="pendingMetric" class="metric-value">21</div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="筛选评审项">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" type="button" data-filter="listening" aria-pressed="false">需试听</button>
+          <button class="filter-btn" type="button" data-filter="pending" aria-pressed="false">待审</button>
+          <button class="filter-btn" type="button" data-filter="pass" aria-pressed="false">通过</button>
+          <button class="filter-btn" type="button" data-filter="revise" aria-pressed="false">需修改</button>
+        </div>
+        <div id="saveState" class="save-state" aria-live="polite">自动保存已开启</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="review-table" aria-label="粗剪脚本评审表">
+          <colgroup>
+            <col class="col-segment">
+            <col class="col-goal">
+            <col class="col-target">
+            <col class="col-source">
+            <col class="col-review">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">段落 / 定位</th>
+              <th scope="col">脚本目标（脚本原话）</th>
+              <th scope="col">生成目标口播（用于粗剪）</th>
+              <th scope="col">原始依据与风险</th>
+              <th scope="col">审核</th>
+            </tr>
+          </thead>
+          <tbody id="reviewBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state">当前筛选下没有项目。</div>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-copy">
+          <div id="statusTitle" class="status-title">还有 21 项待审</div>
+          <div id="statusHint" class="status-hint">逐项选择“通过”或“提出建议”，内容会自动保存在本机浏览器。</div>
+        </div>
+        <button id="resetButton" class="btn btn-danger" type="button">重置评审</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div id="submitState" class="status-hint" aria-live="polite">正在检测 Codex 提交连接；提交成功后会自动关闭页面。</div>
+        <div class="footer-actions">
+          <button id="submitButtonBottom" class="btn btn-primary" type="button">提交给 Codex</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "byston-roughcut-review-v2";
+    const STATE_VERSION = 2;
+    let currentFilter = "all";
+    let saveTimer = null;
+    let noticeTimer = null;
+
+    const items = [
+      {
+        id: "global-order",
+        group: "全局决策",
+        label: "整体顺序",
+        locator: "全局",
+        speaker: "脚本",
+        draftStatus: "PASS",
+        goal: "锁定故事主线：学习习惯 → 成果 → 方法 → 目标 → 家长购买 → 改变 → 触动。",
+        target: "按脚本原有顺序制作，不把家长段落提前，也不打乱 Q1 至 Q6 的递进。",
+        source: "脚本段落顺序。",
+        risk: "如果调整顺序，需要重新检查问题卡和叙事因果。"
+      },
+      {
+        id: "global-rule",
+        group: "全局决策",
+        label: "删除规则",
+        locator: "全局",
+        speaker: "脚本",
+        draftStatus: "PASS",
+        goal: "确保成片只讲脚本要求的内容，不把逐字稿里的补充信息带入。",
+        target: "逐字稿中只要没有写进脚本，整句删除；同一时间码内部也做精剪。",
+        source: "脚本为口播权威，逐字稿只作定位参考。",
+        risk: "安全边界不清时允许少量 KEEP_MORE，不能吞主内容。"
+      },
+      {
+        id: "global-questions",
+        group: "全局决策",
+        label: "问题卡",
+        locator: "Q1–Q6",
+        speaker: "视觉层",
+        draftStatus: "PASS",
+        goal: "让观众在看回答前先明确问题，代替老师现场提问声音。",
+        target: "每个回答开始前定格上一帧并显示问题卡，默认停留 2 秒。",
+        source: "Q1 定格预览。",
+        risk: "问题卡需要放在回答开始前，避免压住回答首字。"
+      },
+      {
+        id: "global-brand",
+        group: "全局决策",
+        label: "品牌统一",
+        locator: "全局",
+        speaker: "视觉层",
+        draftStatus: "REVIEW",
+        goal: "避免逐字稿识别变体造成品牌文字不一致。",
+        target: "问题卡、人名条和后续字幕统一为“扶小鹰学习机”。",
+        source: "逐字稿出现蒲小英、福小英、福音、风扬等识别变体。",
+        risk: "口播保持原声，视觉文字按统一品牌名处理。"
+      },
+      {
+        id: "global-duration",
+        group: "全局决策",
+        label: "定格时长",
+        locator: "Q1–Q6",
+        speaker: "视觉层",
+        draftStatus: "REVIEW",
+        goal: "留出足够阅读时间，同时不拖慢节奏。",
+        target: "Q1 至 Q6 默认定格 2.0 秒。",
+        source: "Q1 预览约 2 秒。",
+        risk: "长问题可单独延长，短问题可单独缩短。"
+      },
+      {
+        id: "global-verification",
+        group: "全局决策",
+        label: "剪辑验证",
+        locator: "成片",
+        speaker: "脚本",
+        draftStatus: "PASS",
+        goal: "保证最终口播没有吞字、截断或错句。",
+        target: "先出无字幕粗剪 MP4，再做反向转写、逐段对照和吞字检查。",
+        source: "粗剪 skill 流程。",
+        risk: "粗剪确认前不进行逐句去气口精修。"
+      },
+      {
+        id: "segment-01",
+        group: "开场与成果",
+        label: "01 学习安排",
+        locator: "00:01:31",
+        speaker: "毕跃森",
+        draftStatus: "REVIEW",
+        goal: "用日常学习安排证明学习机已进入稳定学习流程。",
+        target: "我一般是先学英语板块，再学语文板块，晚上写作业的时候我会再用全科培优复习一下。",
+        source: "脚本 p0006；逐字稿 p0009。删除各板块学习时长和早晨打卡部分。",
+        risk: "脚本“我会再用”与原始口播不完全一致，建议采用源声自然表达。"
+      },
+      {
+        id: "segment-02",
+        group: "开场与成果",
+        label: "02 学科成果",
+        locator: "00:02:11",
+        speaker: "毕跃森",
+        draftStatus: "PASS",
+        goal: "快速证明英语和语文的可见成果，建立可信度。",
+        target: "我的英语成绩得到了突飞猛进，现在我的英语成绩一直保持在90分以上。我在语文课上的积极性大大提升很多，同学们不会的问题我都知道。",
+        source: "脚本 p0007；逐字稿 p0011。删除板块偏好和成长庄园内容。",
+        risk: "开头从“英语板块让我的英语成绩……”中间起句，需要找安全边界。"
+      },
+      {
+        id: "segment-03",
+        group: "开场与成果",
+        label: "03 品质与能力",
+        locator: "00:03:13",
+        speaker: "毕跃森",
+        draftStatus: "PASS",
+        goal: "从分数拓展到品质和能力，说明长期使用带来的成长。",
+        target: "让我有了坚持不懈的品质，我能迎难而上，不会的问题我会主动去思考，实在不会我可以问扶小鹰学习机。我现在已经可以做很多初中的题了，我对历史也是了如指掌。",
+        source: "脚本 p0009；逐字稿 p0013。删除“90到80分”。",
+        risk: "逐字稿“蒲小英”为识别变体，内容按扶小鹰学习机处理。"
+      },
+      {
+        id: "segment-04",
+        group: "Q1–Q3",
+        label: "04 Q1 英语优势",
+        locator: "00:04:08",
+        speaker: "毕跃森",
+        draftStatus: "REVIEW",
+        goal: "解释英语成绩突出的原因，突出成就感和画面记忆法。",
+        target: "Q1：你觉得扶小鹰学习机在哪方面帮到了你？为什么你的英语成绩是三科里面最突出的？\n\n因为我从小就开始使用扶小鹰学习机，再加上英语一开始的难度很低，我学习扶小鹰学习机的难度是比英语现在的难度高的，所以我会有一种成就感，就更喜欢学习英语了。我在英语上课的时候，不会的单词我可以联想画面来记住它。",
+        source: "脚本 p0011、p0012；逐字稿 p0015。",
+        risk: "需要多次跳剪，删除英语本身简单、熟悉、坚持品质和“180”等内容。"
+      },
+      {
+        id: "segment-05",
+        group: "Q1–Q3",
+        label: "05 Q2 自主解决",
+        locator: "00:05:53",
+        speaker: "毕跃森",
+        draftStatus: "REVIEW",
+        goal: "体现孩子先独立思考，再借助工具解决问题。",
+        target: "Q2：遇到不会的问题，会寻求扶小鹰学习机的帮助吗？\n\n我是会先自己独立思考，实在思考不出来，我就会去问一问扶小鹰学习机，让它给我解题思路。",
+        source: "脚本 p0014、p0015；逐字稿 p0019。",
+        risk: "删除“再演示一遍”和“实在演示不出来”的重复过程。"
+      },
+      {
+        id: "segment-06",
+        group: "Q1–Q3",
+        label: "06 Q3 目标",
+        locator: "00:07:36",
+        speaker: "毕跃森",
+        draftStatus: "PASS",
+        goal: "从短期成绩目标推进到长期职业愿景，提高故事上限。",
+        target: "Q3：分享一下你的目标吧~\n\n我的短期目标是每科成绩95分以上，中期目标是要考上济南最好的中学，长期目标考上清华北大，最后攻克哈佛。我长大是想要做一名环境工程师。本来我是想当一名研发激光盾的科学家，随着我的成长和阅历的增长，我发现在摆在人类面前最重要的问题是关于环境的问题，因为我们的生态环境变得越来越差了，二氧化碳和温室气体排放的越来越多了，得想办法解决这一问题，所以我就把我的梦想改成了环境工程师。",
+        source: "脚本 p0017、p0018；逐字稿 p0025。",
+        risk: "只清理重复和口头停顿，“清清华北大”按语义处理为“清华北大”。"
+      },
+      {
+        id: "segment-07",
+        group: "Q4 家长购买",
+        label: "07 购买原因一",
+        locator: "00:09:30",
+        speaker: "妈妈",
+        draftStatus: "REVIEW",
+        goal: "交代家长购买前的高焦虑状态，建立问题背景。",
+        target: "Q4：您是因为什么原因给孩子购买扶小鹰学习机的？\n\n因为我原来是做财务的，高掌控，我那时候特别焦虑，焦虑到在孩子上一年级之前，我恨不能把所有的课题书我都给他买来，当时老师来家访一看，说你给他准备太多了，后来我是因为在直播间里听到王老师他们都在介绍扶小鹰学习机，这个东西真的是我特别需要的。",
+        source: "脚本 p0020、p0021；逐字稿 p0031。",
+        risk: "删除“所有家长都这样”、作业拖拉、研修班等未写入脚本的补充。"
+      },
+      {
+        id: "segment-08",
+        group: "Q4 家长购买",
+        label: "08 购买原因二",
+        locator: "00:10:18",
+        speaker: "妈妈",
+        draftStatus: "REVIEW",
+        goal: "用价格顾虑、试用惊喜和内容丰富度形成购买转折。",
+        target: "儿子那时候是上二年级，上幼儿园的时候我就想给他做英语的普及，说实话价格太高了。一年将近1万块钱，对我们家庭也负担不起，所以纠结中的过程中我听到了扶小鹰学习机，儿子体验了几天。太让我惊喜了。恨不能24小时抱着它，因为扶小鹰学习机上面的内容特别多，他就把所有的内容板块都研究透了。",
+        source: "脚本 p0022；逐字稿 p0032。",
+        risk: "删除便宜机构、兄弟互动、磨耳朵、国外名著等内容。"
+      },
+      {
+        id: "segment-09",
+        group: "Q5 改变",
+        label: "09 Q5 自信改变",
+        locator: "00:16:15",
+        speaker: "妈妈",
+        draftStatus: "REVIEW",
+        goal: "用最直观的自信变化回应家长对产品的预期改善。",
+        target: "Q5：孩子在使用扶小鹰学习机后获得了哪些超您预期的改变？\n\n最大的改变就是让他越来越自信了。原来老师家访的时候，说毕跃森最大的问题是他不敢说话，当他用了扶小鹰学习机之后，他就很自信，现在敢跟老师说话了。",
+        source: "脚本 p0024、p0025；逐字稿 p0051。",
+        risk: "必须删除校园霸凌、武术班、口才班和百科问答细节。"
+      },
+      {
+        id: "segment-10",
+        group: "Q5 改变",
+        label: "10 主动学习",
+        locator: "00:17:30",
+        speaker: "妈妈",
+        draftStatus: "PASS",
+        goal: "证明孩子从被催促转向自主学习，展示行为变化。",
+        target: "还有就是他爱上学习了，原来需要我催，需要盯，现在不需要了，自己该干什么就安排好了。",
+        source: "脚本 p0026；逐字稿 p0052。",
+        risk: "删除炒肉、聊天和成就感延伸，只保留自主学习变化。"
+      },
+      {
+        id: "segment-11",
+        group: "Q5 改变",
+        label: "11 品质与成绩",
+        locator: "00:18:06",
+        speaker: "妈妈",
+        draftStatus: "REVIEW",
+        goal: "用勋章、成绩和目标证明品质与结果，完成家长视角的集中落点。",
+        target: "品质上主动承担贡献，第一次线下二阶，他就拿到了志愿者勋章，成绩（上），真的就是稳步上升，他一直给自己定的短期目标是语数英都达到95分以上，真是让我意想不到的，",
+        source: "脚本 p0027；逐字稿 p0053。",
+        risk: "删除名次讨论、英语老师群通知、3000多元投入等延伸。"
+      },
+      {
+        id: "segment-12",
+        group: "Q6 触动",
+        label: "12 Q6 感谢",
+        locator: "00:21:03",
+        speaker: "妈妈",
+        draftStatus: "REVIEW",
+        goal: "落到家长感谢，强调价格低和获得的真实价值。",
+        target: "Q6：陪着孩子日复一日的坚持打卡，一路走下来，您心里最大的触动是什么？\n\n我特别感谢咱们扶小鹰学习机研发的老师团队，之前我对扶小鹰学习机没有那么多的了解，了解之后我才知道，我真的捡到大便宜了，跟市面上所有机器来比，咱们价格低，我真是捡了个大便宜。",
+        source: "脚本 p0029、p0030；逐字稿 p0059。",
+        risk: "删除上海交大阅读指导师、7000元原价和山区孩子解释。"
+      },
+      {
+        id: "segment-13",
+        group: "Q6 触动",
+        label: "13 陪伴价值",
+        locator: "00:21:39",
+        speaker: "妈妈",
+        draftStatus: "PASS",
+        goal: "强调工具替代部分家长角色，提供全面陪伴价值。",
+        target: "它替代了我的角色之外，给到孩子更多更全方面的陪伴。",
+        source: "脚本 p0031；逐字稿 p0060。",
+        risk: "删除下棋、体验课和免费关卡内容。"
+      },
+      {
+        id: "segment-14",
+        group: "Q6 触动",
+        label: "14 无限可能",
+        locator: "00:22:07",
+        speaker: "妈妈",
+        draftStatus: "REVIEW",
+        goal: "用感性表达总结产品的长期意义和家庭获得感。",
+        target: "我觉得你们给到我们的是给到孩子的是一种无限的可能性。",
+        source: "脚本 p0032；逐字稿 p0063。",
+        risk: "目标句位于长段末尾，可能需要 KEEP_MORE 保留连接词。"
+      },
+      {
+        id: "segment-15",
+        group: "Q6 触动",
+        label: "15 AI 升级",
+        locator: "00:23:21",
+        speaker: "妈妈",
+        draftStatus: "REVIEW",
+        goal: "补充 AI 升级和免费批改，把故事落到最新产品价值。",
+        target: "现在AI升级了，我儿子说批改作业他都可以给，但是又没收钱，我真的要给王老师再表白一下。",
+        source: "脚本 p0033；逐字稿 p0065。",
+        risk: "删除回收机制、平台比较、研发团队停辅导班等内容。"
+      }
+    ];
+
+    const scriptTargets = {
+      "global-order": "全局要求：按脚本现有顺序制作，不调整段落先后。",
+      "global-rule": "全局要求：成片只保留脚本写出的口播内容，逐字稿其余内容删除。",
+      "global-questions": "全局要求：Q1 至 Q6 不保留老师现场提问声音，改为问题卡。",
+      "global-brand": "视觉文字统一使用“扶小鹰学习机”。",
+      "global-duration": "Q1 至 Q6 问题卡默认停留 2 秒。",
+      "global-verification": "全局要求：粗剪后反向转写检查，不能吞字。",
+      "segment-01": "我一般是先学英语板块，再学语文板块，晚上写作业的时候我会再用全科培优复习一下。",
+      "segment-02": "我的英语成绩得到了突飞猛进，现在我的英语成绩一直保持在90分以上。我在语文课上的积极性大大提升很多，同学们不会的问题我都知道。",
+      "segment-03": "让我有了坚持不懈的品质，我能迎难而上，不会的问题我会主动去思考，实在不会我可以问扶小鹰（学习机）。我现在已经可以做很多初中的题了，我对历史也是了如指掌。",
+      "segment-04": "Q1：你觉得扶小鹰学习机在哪方面帮到了你为什么你的英语成绩是三科里面最突出的？\n\n因为我从小就开始使用扶小鹰学习机，再加上英语一开始的难度很低，我学习扶小鹰（学习机）的难度是比英语现在的难度高的，所以我会有一种成就感，就更喜欢学习英语了。我在英语上课的时候，不会的单词我可以联想画面来记住它。",
+      "segment-05": "Q2：遇到不会的问题，会寻求扶小鹰学习机的帮助吗？\n\n我是会先自己独立思考，实在思考不出来，我就会去问一问扶小鹰学习机，让它给我解题思路。",
+      "segment-06": "Q3：分享一下你的目标吧~\n\n我的短期目标是每科成绩95分以上，中期目标是要考上济南最好的中学，长期目标考上清清华北大，最后攻克哈佛。我长大是想要做一名环境工程师。本来我是想当一名研发激光盾的科学家，随着我的成长和阅历的增长，我发现在摆在人类面前最重要的问题是关于环境的问题，因为我们的生态环境变得越来越差了，二氧化碳和温室气体排放的越来越多了，得想办法解决这一问题，所以我就把我的梦想改成了环境工程师。",
+      "segment-07": "Q4：您是因为什么原因给孩子购买扶小鹰学习机的？\n\n因为我原来是做财务的，高掌控，我那时候特别焦虑，焦虑到在孩子上一年级之前，我恨不能把所有的课题书我都给他买来，当时老师来家访一看，说你给他准备太多了，后来我是因为在直播间里听到王老师他们都在介绍扶小鹰（学习机），这个东西真的是我特别需要的，",
+      "segment-08": "儿子那时候是上二年级，上幼儿园的时候我就想给他做英语的普及，说实话价格太高了。一年将近1万块钱，对我们家庭也负担不起，所以纠结中的过程中我听到了扶小鹰（学习机），儿子体验了几天。太让我惊喜了。恨不能24小时抱着它，因为扶小鹰（学习机）上面的内容特别多，他就把所有的内容板块都研究透了。",
+      "segment-09": "Q5：孩子在使用扶小鹰学习机后获得了哪些超您预期的改变？\n\n最大的（改变）就是让他越来越自信了。原来（老师）家访的时候，（说）毕跃森最大的问题是他不敢说话，当他用了扶小鹰（学习机）之后，他就很自信，现在敢（跟）老师说话了，",
+      "segment-10": "（还有）就是他爱上学习了，原来需要我催，需要盯，现在不需要了，自己该干什么就安排好了。",
+      "segment-11": "品质上主动承担贡献，第一次线下二阶，他就拿到了志愿者勋章，成绩（上），真的就是稳步上升，他一直给自己定的短期目标（是）语数英都达到95分以上，真是让我意想不到的，",
+      "segment-12": "Q6：陪着孩子日复一日的坚持打卡，一路走下来，您心里最大的触动是什么？\n\n我特别感谢咱们！扶小鹰学习机研发的老师团队，之前，我对扶小鹰（学习机）没有那么多的了解，了（解）之后，我才知道，我真的捡到大便宜了，跟市面上所有机器来比，咱们价格低，我真是捡了个大便宜。",
+      "segment-13": "它替代了我的角色之外，给到孩子更多更全方面的陪伴。",
+      "segment-14": "我觉得你们给到我们的是给到孩子的是一种无限的可能性，",
+      "segment-15": "现在 AI 升级了，我儿子说批改作业都可以（交给扶小鹰学习机），但是又没收钱，我真的要给王老师再表白一下。"
+    };
+
+    const reviewBody = document.getElementById("reviewBody");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const progressTrack = document.querySelector(".progress-track");
+    const reviewedMetric = document.getElementById("reviewedMetric");
+    const passMetric = document.getElementById("passMetric");
+    const reviseMetric = document.getElementById("reviseMetric");
+    const pendingMetric = document.getElementById("pendingMetric");
+    const statusTitle = document.getElementById("statusTitle");
+    const statusHint = document.getElementById("statusHint");
+    const saveStateEl = document.getElementById("saveState");
+    const emptyState = document.getElementById("emptyState");
+    const notice = document.getElementById("notice");
+    const submitButton = document.getElementById("submitButton");
+    const submitButtonBottom = document.getElementById("submitButtonBottom");
+    const submitState = document.getElementById("submitState");
+    let isSubmitting = false;
+    let submitAvailable = false;
+
+    function defaultState(seedInitialPasses = false) {
+      const nextState = {
+        version: STATE_VERSION,
+        items: {},
+        updatedAt: null
+      };
+      if (seedInitialPasses) {
+        for (const item of items) {
+          if (item.initialStatus === "pass") {
+            nextState.items[item.id] = { status: "pass", comment: "" };
+          }
+        }
+      }
+      return nextState;
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!saved || saved.version !== STATE_VERSION || typeof saved.items !== "object") {
+          return defaultState(true);
+        }
+        return saved;
+      } catch {
+        return defaultState(true);
+      }
+    }
+
+    let state = loadState();
+
+    function getItemState(id) {
+      return state.items[id] || { status: "", comment: "" };
+    }
+
+    function saveState(message = "已自动保存") {
+      state.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        saveStateText(message);
+      } catch {
+        saveStateText("自动保存暂不可用");
+      }
+    }
+
+    function saveStateText(message) {
+      saveStateEl.textContent = message;
+      clearTimeout(saveTimer);
+      if (message !== "自动保存已开启") {
+        saveTimer = setTimeout(() => {
+          saveStateEl.textContent = "自动保存已开启";
+        }, 1800);
+      }
+    }
+
+    function groupItems() {
+      const groups = [];
+      for (const item of items) {
+        let group = groups.find(candidate => candidate.name === item.group);
+        if (!group) {
+          group = { name: item.group, items: [] };
+          groups.push(group);
+        }
+        group.items.push(item);
+      }
+      return groups;
+    }
+
+    function buildRow(item) {
+      const tr = document.createElement("tr");
+      tr.className = "data-row";
+      tr.id = item.id;
+      tr.dataset.itemId = item.id;
+      tr.dataset.group = item.group;
+
+      const itemState = getItemState(item.id);
+      tr.dataset.review = itemState.status || "pending";
+
+      const segmentCell = document.createElement("td");
+      segmentCell.className = "cell-segment";
+      segmentCell.dataset.label = "段落 / 定位";
+
+      const title = document.createElement("div");
+      title.className = "segment-title";
+      title.textContent = item.label;
+      segmentCell.appendChild(title);
+
+      const meta = document.createElement("div");
+      meta.className = "segment-meta";
+      meta.textContent = item.locator;
+      segmentCell.appendChild(meta);
+
+      const speaker = document.createElement("span");
+      speaker.className = "speaker";
+      speaker.textContent = item.speaker;
+      segmentCell.appendChild(speaker);
+      tr.appendChild(segmentCell);
+
+      const goalCell = document.createElement("td");
+      goalCell.className = "cell-goal";
+      goalCell.dataset.label = "脚本目标（脚本原话）";
+      const goal = document.createElement("div");
+      goal.className = "script-original";
+      goal.textContent = getScriptTarget(item.id);
+      goalCell.appendChild(goal);
+
+      const purpose = document.createElement("div");
+      purpose.className = "purpose";
+      purpose.innerHTML = `<strong>叙事作用：</strong>${escapeHtml(item.goal)}`;
+      goalCell.appendChild(purpose);
+      tr.appendChild(goalCell);
+
+      const targetCell = document.createElement("td");
+      targetCell.dataset.label = "生成目标口播（用于粗剪）";
+      const comparison = compareScriptTarget(item);
+      const sourceWordingAccepted =
+        Boolean(item.sourceWordingAccepted) && comparison.status === "mismatch";
+      const compareState = document.createElement("div");
+      compareState.className = `compare-state${
+        sourceWordingAccepted
+          ? " accepted"
+          : comparison.status === "mismatch"
+          ? " mismatch"
+          : comparison.status === "no-source"
+            ? " no-source"
+            : ""
+      }`;
+      compareState.textContent =
+        sourceWordingAccepted
+          ? "采用原声措辞（已记录）"
+          : comparison.status === "mismatch"
+          ? "与脚本原话不一致"
+          : comparison.status === "no-source"
+            ? "全局规则，无原始口播"
+            : "与脚本原话一致";
+      targetCell.appendChild(compareState);
+
+      if (
+        (item.id.startsWith("segment-") && item.target.startsWith("Q")) ||
+        item.id === "segment-00"
+      ) {
+        const visualLabel = document.createElement("div");
+        visualLabel.className = "visual-label";
+        visualLabel.textContent = item.id === "segment-00" ? "画面文字" : "问题卡 + 口播";
+        targetCell.appendChild(visualLabel);
+      }
+      const target = document.createElement("div");
+      target.className = `target-copy${
+        comparison.status === "mismatch" && !sourceWordingAccepted
+          ? " mismatch"
+          : ""
+      }`;
+      target.textContent = item.target;
+      targetCell.appendChild(target);
+
+      if (comparison.status === "mismatch" && !sourceWordingAccepted) {
+        const diffNote = document.createElement("div");
+        diffNote.className = "diff-note mismatch";
+        if (comparison.missing) {
+          const missing = document.createElement("p");
+          missing.textContent = `脚本有、目标口播漏掉：${comparison.missing}`;
+          diffNote.appendChild(missing);
+        }
+        if (comparison.extra) {
+          const extra = document.createElement("p");
+          extra.textContent = `目标口播多出：${comparison.extra}`;
+          diffNote.appendChild(extra);
+        }
+        targetCell.appendChild(diffNote);
+      }
+      tr.appendChild(targetCell);
+
+      const sourceCell = document.createElement("td");
+      sourceCell.dataset.label = "原始依据与风险";
+      const draftStatus = document.createElement("span");
+      draftStatus.className = `draft-status${item.draftStatus === "PASS" ? " pass" : ""}`;
+      draftStatus.textContent = `草案：${item.draftStatus}`;
+      sourceCell.appendChild(draftStatus);
+
+      if (Array.isArray(item.audioPreviews) && item.audioPreviews.length > 0) {
+        const audioPanel = document.createElement("div");
+        audioPanel.className = "audio-preview-panel";
+
+        const audioHead = document.createElement("div");
+        audioHead.className = "audio-preview-head";
+        const audioTitle = document.createElement("span");
+        audioTitle.textContent = "风险窗口试听";
+        audioHead.appendChild(audioTitle);
+
+        const policy = document.createElement("span");
+        const optional = item.previewPolicy === "OPTIONAL";
+        policy.className = `preview-policy${optional ? " optional" : ""}`;
+        policy.textContent = optional ? "可选试听" : "建议试听";
+        audioHead.appendChild(policy);
+        audioPanel.appendChild(audioHead);
+
+        item.audioPreviews.forEach(preview => {
+          const previewItem = document.createElement("div");
+          previewItem.className = "audio-preview-item";
+
+          const label = document.createElement("div");
+          label.className = "audio-preview-label";
+          label.textContent = preview.label;
+          previewItem.appendChild(label);
+
+          const player = document.createElement("audio");
+          player.controls = true;
+          player.preload = "none";
+          player.src = preview.path;
+          previewItem.appendChild(player);
+          audioPanel.appendChild(previewItem);
+        });
+        sourceCell.appendChild(audioPanel);
+      }
+
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "展开依据与风险";
+      details.appendChild(summary);
+
+      const detailBody = document.createElement("div");
+      detailBody.className = "source-detail";
+
+      const sourceText = document.createElement("p");
+      sourceText.innerHTML = `<strong>原始依据：</strong>${escapeHtml(item.source)}`;
+      detailBody.appendChild(sourceText);
+
+      const riskText = document.createElement("p");
+      riskText.innerHTML = `<strong>剪辑风险：</strong>${escapeHtml(item.risk)}`;
+      detailBody.appendChild(riskText);
+      details.appendChild(detailBody);
+      sourceCell.appendChild(details);
+      tr.appendChild(sourceCell);
+
+      const reviewCell = document.createElement("td");
+      reviewCell.className = "cell-review";
+      reviewCell.dataset.label = "审核";
+
+      const buttons = document.createElement("div");
+      buttons.className = "review-buttons";
+
+      const passButton = document.createElement("button");
+      passButton.type = "button";
+      passButton.className = "review-btn";
+      passButton.dataset.choice = "pass";
+      passButton.setAttribute("aria-pressed", itemState.status === "pass" ? "true" : "false");
+      passButton.textContent = "通过";
+      passButton.addEventListener("click", () => setReview(item.id, "pass"));
+      buttons.appendChild(passButton);
+
+      const reviseButton = document.createElement("button");
+      reviseButton.type = "button";
+      reviseButton.className = "review-btn";
+      reviseButton.dataset.choice = "revise";
+      reviseButton.setAttribute("aria-pressed", itemState.status === "revise" ? "true" : "false");
+      reviseButton.textContent = "提出建议";
+      reviseButton.addEventListener("click", () => setReview(item.id, "revise"));
+      buttons.appendChild(reviseButton);
+      reviewCell.appendChild(buttons);
+
+      const commentWrap = document.createElement("div");
+      commentWrap.className = `comment-wrap${itemState.status === "revise" ? " visible" : ""}`;
+
+      const textarea = document.createElement("textarea");
+      textarea.id = `comment-${item.id}`;
+      textarea.placeholder = "写清楚保留、删除或改写的具体要求";
+      textarea.value = itemState.comment || "";
+      textarea.setAttribute("aria-label", `${item.label} 的修改建议`);
+      textarea.addEventListener("input", event => {
+        if (!state.items[item.id]) {
+          state.items[item.id] = { status: "", comment: "" };
+        }
+        state.items[item.id].comment = event.target.value;
+        updateCommentWarning(item.id);
+        resetSubmitUi();
+        scheduleSave();
+      });
+      commentWrap.appendChild(textarea);
+
+      const warning = document.createElement("div");
+      warning.className = "comment-warning";
+      warning.id = `warning-${item.id}`;
+      warning.textContent = "选择需修改后，请补充具体建议。";
+      commentWrap.appendChild(warning);
+      reviewCell.appendChild(commentWrap);
+
+      const note = document.createElement("div");
+      note.className = "review-note";
+      note.textContent = itemState.comment && itemState.status === "pass" ? "已有备注，切换“提出建议”可继续编辑。" : "";
+      reviewCell.appendChild(note);
+
+      tr.appendChild(reviewCell);
+      return tr;
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getScriptTarget(id) {
+      return scriptTargets[id] || "未提供脚本原话";
+    }
+
+    function normalizeForCompare(value) {
+      return value
+        .normalize("NFKC")
+        .replace(/[\s\p{P}\p{S}]/gu, "")
+        .toLowerCase();
+    }
+
+    function diffNormalizedText(scriptText, targetText) {
+      const left = normalizeForCompare(scriptText);
+      const right = normalizeForCompare(targetText);
+      const rows = left.length + 1;
+      const columns = right.length + 1;
+      const matrix = Array.from({ length: rows }, () => new Uint16Array(columns));
+
+      for (let leftIndex = left.length - 1; leftIndex >= 0; leftIndex -= 1) {
+        for (let rightIndex = right.length - 1; rightIndex >= 0; rightIndex -= 1) {
+          matrix[leftIndex][rightIndex] =
+            left[leftIndex] === right[rightIndex]
+              ? matrix[leftIndex + 1][rightIndex + 1] + 1
+              : Math.max(
+                  matrix[leftIndex + 1][rightIndex],
+                  matrix[leftIndex][rightIndex + 1]
+                );
+        }
+      }
+
+      let missing = "";
+      let extra = "";
+      let leftIndex = 0;
+      let rightIndex = 0;
+
+      while (leftIndex < left.length && rightIndex < right.length) {
+        if (left[leftIndex] === right[rightIndex]) {
+          leftIndex += 1;
+          rightIndex += 1;
+        } else if (
+          matrix[leftIndex + 1][rightIndex] >=
+          matrix[leftIndex][rightIndex + 1]
+        ) {
+          missing += left[leftIndex];
+          leftIndex += 1;
+        } else {
+          extra += right[rightIndex];
+          rightIndex += 1;
+        }
+      }
+
+      missing += left.slice(leftIndex);
+      extra += right.slice(rightIndex);
+      return { missing, extra };
+    }
+
+    function compareScriptTarget(item) {
+      if (item.id.startsWith("global-")) {
+        return { status: "no-source", missing: "", extra: "" };
+      }
+
+      const scriptText = getScriptTarget(item.id);
+      if (normalizeForCompare(scriptText) === normalizeForCompare(item.target)) {
+        return { status: "match", missing: "", extra: "" };
+      }
+
+      return {
+        status: "mismatch",
+        ...diffNormalizedText(scriptText, item.target)
+      };
+    }
+
+    function render() {
+      reviewBody.replaceChildren();
+      for (const group of groupItems()) {
+        const groupRow = document.createElement("tr");
+        groupRow.className = "group-row";
+        const groupHeader = document.createElement("th");
+        groupHeader.colSpan = 5;
+        groupHeader.scope = "rowgroup";
+        groupHeader.textContent = group.name;
+        groupRow.appendChild(groupHeader);
+        reviewBody.appendChild(groupRow);
+
+        for (const item of group.items) {
+          reviewBody.appendChild(buildRow(item));
+        }
+      }
+      applyFilter(currentFilter);
+      updateMetrics();
+    }
+
+    function setReview(id, status) {
+      if (!state.items[id]) {
+        state.items[id] = { status: "", comment: "" };
+      }
+      state.items[id].status = status;
+      const row = document.getElementById(id);
+      if (row) {
+        row.dataset.review = status;
+        const passButton = row.querySelector('[data-choice="pass"]');
+        const reviseButton = row.querySelector('[data-choice="revise"]');
+        passButton.setAttribute("aria-pressed", status === "pass" ? "true" : "false");
+        reviseButton.setAttribute("aria-pressed", status === "revise" ? "true" : "false");
+        const commentWrap = row.querySelector(".comment-wrap");
+        commentWrap.classList.toggle("visible", status === "revise");
+        if (status === "revise") {
+          const textarea = row.querySelector("textarea");
+          setTimeout(() => textarea.focus(), 0);
+        }
+        updateCommentWarning(id);
+      }
+      saveState();
+      updateMetrics();
+      applyFilter(currentFilter);
+      resetSubmitUi();
+    }
+
+    function updateCommentWarning(id) {
+      const itemState = getItemState(id);
+      const warning = document.getElementById(`warning-${id}`);
+      if (warning) {
+        warning.classList.toggle(
+          "visible",
+          itemState.status === "revise" && !itemState.comment.trim()
+        );
+      }
+    }
+
+    function scheduleSave() {
+      saveStateText("正在保存…");
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => saveState(), 350);
+      updateMetrics();
+    }
+
+    function summarize() {
+      let pass = 0;
+      let revise = 0;
+      let reviewed = 0;
+      for (const item of items) {
+        const status = getItemState(item.id).status;
+        if (status === "pass" || status === "revise") {
+          reviewed += 1;
+        }
+        if (status === "pass") {
+          pass += 1;
+        }
+        if (status === "revise") {
+          revise += 1;
+        }
+      }
+      return {
+        total: items.length,
+        reviewed,
+        pass,
+        revise,
+        pending: items.length - reviewed
+      };
+    }
+
+    function updateMetrics() {
+      const summary = summarize();
+      reviewedMetric.textContent = summary.reviewed;
+      passMetric.textContent = summary.pass;
+      reviseMetric.textContent = summary.revise;
+      pendingMetric.textContent = summary.pending;
+      progressText.textContent = `${summary.reviewed} / ${summary.total}`;
+      progressFill.style.width = `${(summary.reviewed / summary.total) * 100}%`;
+      progressTrack.setAttribute("aria-valuenow", String(summary.reviewed));
+
+      if (summary.revise > 0) {
+        statusTitle.textContent = `${summary.revise} 项需要修改`;
+        statusHint.textContent = "填写建议后可直接提交给 Codex，其余项目可以继续审阅。";
+      } else if (summary.pending > 0) {
+        statusTitle.textContent = `还有 ${summary.pending} 项待审`;
+        statusHint.textContent = "逐项选择“通过”或“提出建议”，内容会自动保存在本机浏览器。";
+      } else {
+        statusTitle.textContent = "全部项目已通过";
+        statusHint.textContent = "可以直接提交给 Codex，并进入无字幕粗剪。";
+      }
+    }
+
+    function applyFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.filter === filter ? "true" : "false");
+      });
+
+      let visibleCount = 0;
+      document.querySelectorAll("tr.data-row").forEach(row => {
+        const status = getItemState(row.dataset.itemId).status || "pending";
+        const item = items.find(candidate => candidate.id === row.dataset.itemId);
+        const hasAudioPreview = Boolean(item?.audioPreviews?.length);
+        const visible =
+          filter === "all" ||
+          (filter === "listening" ? hasAudioPreview : status === filter);
+        row.hidden = !visible;
+        if (visible) {
+          visibleCount += 1;
+        }
+      });
+
+      document.querySelectorAll("tr.group-row").forEach(groupRow => {
+        let next = groupRow.nextElementSibling;
+        let hasVisible = false;
+        while (next && !next.classList.contains("group-row")) {
+          if (next.classList.contains("data-row") && !next.hidden) {
+            hasVisible = true;
+            break;
+          }
+          next = next.nextElementSibling;
+        }
+        groupRow.hidden = !hasVisible;
+      });
+
+      emptyState.classList.toggle("visible", visibleCount === 0);
+    }
+
+    function feedbackPayload() {
+      const summary = summarize();
+      return {
+        document: "毕跃森采访粗剪执行脚本",
+        exportedAt: new Date().toISOString(),
+        summary,
+        readyForEdit: summary.reviewed === summary.total && summary.revise === 0,
+        items: items.map(item => {
+          const itemState = getItemState(item.id);
+          const comparison = compareScriptTarget(item);
+          return {
+            id: item.id,
+            group: item.group,
+            label: item.label,
+            locator: item.locator,
+            purpose: item.goal,
+            scriptTarget: getScriptTarget(item.id),
+            generatedTarget: item.target,
+            scriptTargetMatch: comparison.status,
+            missingFromGenerated: comparison.missing,
+            extraInGenerated: comparison.extra,
+            draftStatus: item.draftStatus,
+            reviewStatus: itemState.status || "pending",
+            suggestion: itemState.comment || ""
+          };
+        })
+      };
+    }
+
+    function buildMarkdownSummary() {
+      const summary = summarize();
+      const reviseItems = items.filter(item => getItemState(item.id).status === "revise");
+      const passItems = items.filter(item => getItemState(item.id).status === "pass");
+      const pendingItems = items.filter(item => !getItemState(item.id).status);
+      const mismatchItems = items.filter(
+        item => compareScriptTarget(item).status === "mismatch"
+      );
+      const lines = [
+        "# 毕跃森采访粗剪评审反馈",
+        "",
+        `- 已评审：${summary.reviewed} / ${summary.total}`,
+        `- 通过：${summary.pass}`,
+        `- 需修改：${summary.revise}`,
+        `- 待审：${summary.pending}`,
+        ""
+      ];
+
+      if (mismatchItems.length) {
+        lines.push("## 脚本目标与生成口播不一致");
+        lines.push("");
+        for (const item of mismatchItems) {
+          const comparison = compareScriptTarget(item);
+          lines.push(`### ${item.label}（${item.locator}）`);
+          lines.push(`- 脚本目标原话：${getScriptTarget(item.id)}`);
+          lines.push(`- 生成目标口播：${item.target}`);
+          if (comparison.missing) {
+            lines.push(`- 脚本有、目标口播漏掉：${comparison.missing}`);
+          }
+          if (comparison.extra) {
+            lines.push(`- 目标口播多出：${comparison.extra}`);
+          }
+          lines.push("");
+        }
+      }
+
+      if (reviseItems.length) {
+        lines.push("## 需要修改");
+        lines.push("");
+        for (const item of reviseItems) {
+          const suggestion = getItemState(item.id).comment.trim() || "未填写具体建议";
+          const comparison = compareScriptTarget(item);
+          lines.push(`### ${item.label}`);
+          lines.push(`- 脚本目标原话：${getScriptTarget(item.id)}`);
+          lines.push(`- 生成目标口播：${item.target}`);
+          lines.push(`- 对照结果：${comparison.status === "mismatch" ? "不一致" : comparison.status === "no-source" ? "全局规则" : "一致"}`);
+          lines.push(`- 叙事作用：${item.goal}`);
+          lines.push(`- 定位：${item.locator}`);
+          lines.push(`- 建议：${suggestion}`);
+          lines.push("");
+        }
+      }
+
+      lines.push("## 已通过");
+      lines.push("");
+      if (passItems.length) {
+        for (const item of passItems) {
+          lines.push(`- ${item.label}（${item.locator}）`);
+        }
+      } else {
+        lines.push("- 暂无");
+      }
+      lines.push("");
+
+      if (pendingItems.length) {
+        lines.push("## 待审");
+        lines.push("");
+        for (const item of pendingItems) {
+          lines.push(`- ${item.label}（${item.locator}）`);
+        }
+        lines.push("");
+      }
+
+      return lines.join("\n");
+    }
+
+    function buildSubmissionPrompt() {
+      return [
+        "用户已通过粗剪评审页提交反馈。请读取下面的评审数据，按建议更新粗剪执行脚本和评审页。",
+        "不要开始剪辑原片，脚本内容仍以用户下一次确认为准。",
+        "",
+        buildMarkdownSummary()
+      ].join("\n");
+    }
+
+    function setSubmitUi(isBusy, message = "") {
+      isSubmitting = isBusy;
+      submitButton.disabled = isBusy || !submitAvailable;
+      submitButtonBottom.disabled = isBusy || !submitAvailable;
+      submitButton.textContent = isBusy ? "正在提交…" : "提交给 Codex";
+      submitButtonBottom.textContent = isBusy ? "正在提交…" : "提交给 Codex";
+      if (message) {
+        submitState.textContent = message;
+      }
+    }
+
+    function resetSubmitUi() {
+      if (isSubmitting) {
+        return;
+      }
+      submitButton.textContent = "提交给 Codex";
+      submitButtonBottom.textContent = "提交给 Codex";
+      submitButton.disabled = !submitAvailable;
+      submitButtonBottom.disabled = !submitAvailable;
+      submitState.textContent = submitAvailable
+        ? "点击提交后会启动一次性 Codex 任务，并自动关闭页面。"
+        : "提交通道未连接，请重新打开页面后重试。";
+    }
+
+    async function detectSubmitChannel() {
+      if (typeof window.openai?.sendFollowUpMessage === "function") {
+        submitAvailable = true;
+        submitButton.disabled = false;
+        submitButtonBottom.disabled = false;
+        submitState.textContent = "已连接 Codex，点击提交后立即通知当前对话并自动关闭页面。";
+        return;
+      }
+      try {
+        const response = await fetch("http://127.0.0.1:8766/status", {
+          cache: "no-store"
+        });
+        if (response.ok) {
+          submitAvailable = true;
+          submitButton.disabled = false;
+          submitButtonBottom.disabled = false;
+          submitState.textContent = "点击提交后会启动一次性 Codex 任务，成功后自动关闭页面。";
+          return;
+        }
+      } catch {
+        // Fall through to the unavailable state.
+      }
+      submitAvailable = false;
+      submitButton.disabled = true;
+      submitButtonBottom.disabled = true;
+      submitState.textContent = "提交通道未连接，请重新打开页面后重试。";
+    }
+
+    async function submitReview() {
+      const missingSuggestions = items.filter(item => {
+        const itemState = getItemState(item.id);
+        return itemState.status === "revise" && !itemState.comment.trim();
+      });
+      const summary = summarize();
+      const pendingText = summary.pending
+        ? `还有 ${summary.pending} 项没有审核。`
+        : "";
+      const missingText = missingSuggestions.length
+        ? `有 ${missingSuggestions.length} 项选择了“提出建议”但尚未填写内容。`
+        : "";
+      if (pendingText || missingText) {
+        const confirmed = window.confirm(
+          [pendingText, missingText, "仍要现在提交吗？"].filter(Boolean).join("\n")
+        );
+        if (!confirmed) {
+          return;
+        }
+      }
+
+      const prompt = buildSubmissionPrompt();
+      const feedback = feedbackPayload();
+      setSubmitUi(true, "正在把评审发送给 Codex…");
+
+      try {
+        let delivered = false;
+        if (typeof window.openai?.sendFollowUpMessage === "function") {
+          try {
+            await window.openai.sendFollowUpMessage({
+              prompt,
+              title: "提交毕跃森粗剪评审"
+            });
+            delivered = true;
+          } catch {
+            delivered = false;
+          }
+        }
+
+        if (!delivered) {
+          const response = await fetch("http://127.0.0.1:8766/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt, feedback })
+          });
+          if (!response.ok) {
+            throw new Error(`提交服务返回 ${response.status}`);
+          }
+          delivered = true;
+        }
+
+        if (!delivered) {
+          throw new Error("没有可用的提交通道");
+        }
+
+        setSubmitUi(false, "已提交，Codex 已开始处理，页面即将关闭。");
+        submitButton.textContent = "已提交";
+        submitButtonBottom.textContent = "已提交";
+        showNotice("已提交，Codex 正在读取评审。");
+        window.setTimeout(() => {
+          window.open("", "_self");
+          window.close();
+        }, 700);
+      } catch (error) {
+        setSubmitUi(false, "提交失败，请确认提交通道已启动后重试。");
+        showNotice(error instanceof Error ? error.message : "提交失败");
+      }
+    }
+
+    function resetReview() {
+      const confirmed = window.confirm("确定清空当前所有评审和修改建议吗？");
+      if (!confirmed) {
+        return;
+      }
+      state = defaultState();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Local storage may be unavailable when the page is opened in a restricted browser.
+      }
+      render();
+      resetSubmitUi();
+      showNotice("评审已重置。");
+    }
+
+    function showNotice(message) {
+      notice.textContent = message;
+      notice.classList.add("visible");
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => notice.classList.remove("visible"), 2400);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => applyFilter(button.dataset.filter));
+    });
+    submitButton.addEventListener("click", submitReview);
+    submitButtonBottom.addEventListener("click", submitReview);
+    document.getElementById("resetButton").addEventListener("click", resetReview);
+
+    render();
+    detectSubmitChannel();
+  </script>
+</body>
+</html>

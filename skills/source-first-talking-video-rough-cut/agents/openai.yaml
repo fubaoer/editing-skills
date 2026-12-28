@@ -1,0 +1,4 @@
+interface:
+  display_name: "原声优先口播粗剪"
+  short_description: "先保原声连续与不吞字，再确认内容后精修气口"
+  default_prompt: "Use $source-first-talking-video-rough-cut to create a conservative no-subtitle rough cut from the source video and client script."

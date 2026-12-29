@@ -152,3 +152,23 @@ Also list:
 Do not mark the execution script confirmed while the validator has hard errors.
 
 Re-run the audit whenever the source document, deletion rule, paragraph order, or visual/spoken classification changes. A previously approved script does not satisfy the gate after the formatting source changes.
+
+## 6. Bidirectional anti-omission gate (v2.1)
+
+`validate_format_coverage.py` checks that spoken text is supported by the
+source and that struck text does not leak in. It cannot detect omitted unstruck
+text (dropping an unstruck clause leaves coverage at 100%).
+
+Run the companion gate from `source-first-talking-video-rough-cut`:
+
+```bash
+python scripts/validate_bidirectional_coverage.py \
+  --ledger format_ledger.json \
+  --manifest script_manifest.json \
+  --json-report bidirectional_coverage_check.json
+```
+
+It must report `ok: true` before delivering the HTML review page: every
+unstruck, non-visual, non-locator paragraph must be fully contained in the
+spoken copy of the section(s) that reference it. See the real failure case in
+`source-first-talking-video-rough-cut/references/gpu-workflow.md` section 6.

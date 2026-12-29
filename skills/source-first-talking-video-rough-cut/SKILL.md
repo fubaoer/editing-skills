@@ -2,8 +2,8 @@
 name: source-first-talking-video-rough-cut
 description: Create a conservative no-subtitle rough cut from a long talking-head or interview video and a messy client script. Coordinates rough-cut-execution-script, mandatory per-item HTML review, and video-pause-editor while gating footage editing on explicit content approval.
 metadata:
-  version: "2.0.3"
-  updated: "2026-12-28"
+  version: "2.1.0"
+  updated: "2026-12-29"
 ---
 
 # Source-First Talking Video Rough Cut
@@ -52,6 +52,30 @@ planning.
     review delivery at 1080p; preserve the original source and fit the picture
     to a 1920x1080 landscape or 1080x1920 portrait canvas without cropping or
     stretching unless the user explicitly directs otherwise.
+12. Run a bidirectional coverage gate before delivering the HTML: every
+    unstruck, non-visual, non-locator paragraph must be fully contained in the
+    spoken copy of its referenced section(s). `validate_format_coverage.py`
+    alone only proves added text is supported; it cannot catch omitted
+    unstruck text.
+13. Never delete an unstruck word or clause as a “minimum repair” without an
+    explicit review item. Keep the unstruck wording (even if the sentence ends
+    in a comma/fragment) and let the user decide; never silently shorten.
+14. When the user asks for a from-scratch run or says “no cache”, do not read
+    or inherit old confirmed scripts, repair decisions, plans, renders or
+    transcripts. Regenerate source audio, source transcript, ledger, manifests
+    and plan from the original files. Model weights are not task cache.
+15. Prefer GPU when available and requested: faster-whisper CUDA float16 for
+    source/full reverse transcription, GPU hardware encoding for review/final
+    renders (`render_gpu_plan.py`, Windows Media Foundation `h264_mf`). Always
+    verify decode/blackdetect and compare GPU output quality against the CPU
+    reference before adoption. See [references/gpu-workflow.md](references/gpu-workflow.md).
+16. Run full reverse transcription only on a stable frozen candidate; use
+    targeted clip checks during iteration. Any source-range change invalidates
+    the full result. Fix only the affected render atom, reuse the cache, and
+    rerun full reverse once for the new frozen candidate.
+17. Record per-stage timing with `scripts/stage_timer.py` (start/end/elapsed,
+    parallel stages, cache hits, user review wait) and deliver a
+    `流程耗时记录.md` with the project.
 
 If keeping a short extra word and preserving script exactness conflict,
 preserve intelligible continuous speech and report the deviation.
@@ -83,6 +107,11 @@ requires explicit review.
 - For Word documents, read strikethrough, gray shading, red text, comments, and
   speaker/timecode markers through formatting-aware APIs. Read
   [references/editing-rules.md](references/editing-rules.md).
+- Build the format ledger with `scripts/audit_docx_format.py`, then run both
+  `validate_format_coverage.py` and
+  `validate_bidirectional_coverage.py` before delivering the HTML review page.
+  The bidirectional report must show every unstruck, non-visual, non-locator
+  paragraph as fully represented in its spoken section.
 - Do not edit footage until the execution script is approved.
 
 ### 2. Build the Execution Script
@@ -108,6 +137,20 @@ as the review format. Deliver the script and confirmation notes together.
 
 For this local Codex workflow, the HTML review is mandatory. A Markdown draft or
 a single chat reply of "looks good" does not replace it.
+
+Review-page sizing (validated):
+
+- Combine global decisions (spec, deletion/keep rules, interviewer-question
+  handling, unscripted follow-ups) into **one** `global-rules` card; keep
+  every spoken section as its own Pass / Revise row.
+- Attach local source-audio previews only to audible-risk or decision items and
+  keep each preview **5–12 seconds** around the actual risk window (cut
+  boundary, crossed-out phrase, reorder, source reuse). Do not attach full
+  section blocks or long previews; low-risk rows can be text-only.
+- The “脚本原话” column must show literal document text after formatting
+  cleanup, never a silently repaired spoken copy.
+- The HTML gate is still mandatory: every item must be reviewed, with
+  `readyForEdit=true`, before any render.
 
 1. Create a `review_data.json` containing the project title, storage key,
    per-segment display data, and the full script targets.
@@ -198,6 +241,13 @@ dropping duration. This is not permission to create an editorial hard cut.
   invalidate the entire section.
 - Pass `--allow-repeated-source` only for an explicitly approved recap, such as
   reusing a later scene in a cold open. Otherwise source overlaps must fail.
+- GPU-first option (when GPU encoding is requested/available):
+  `scripts/render_gpu_plan.py` renders per-clip intermediates and the final
+  programme with Windows Media Foundation `h264_mf -hw_encoding true`
+  (validated as NVIDIA H.264 Encoder MFT). Use it for faster review/final
+  renders, but compare SSIM/PSNR and decode/blackdetect against the CPU x264
+  reference before locking a delivery version. See
+  [references/gpu-workflow.md](references/gpu-workflow.md).
 - Render source ranges without a uniform audio fade.
 - Do not add crossfades between speech clips.
 - Keep natural pauses inside a retained source block.
@@ -245,8 +295,10 @@ Use a two-stage verification ladder:
 For the final complete candidate:
 
 - decode the complete file
-- reverse-transcribe the complete audio, preferably with Whisper medium for
-  Chinese
+- reverse-transcribe the complete audio with Whisper medium for Chinese; use
+  faster-whisper CUDA float16 when available (GPU ~4.5x faster than CPU int8),
+  fallback CPU int8. Do this once on the frozen candidate; use targeted clip
+  ASR on changed atoms during iteration.
 - compare against the approved execution script at content-word level
 - spot-check every `KEEP_MORE`, stitched boundary, number, name, negation, and
   short final syllable
@@ -254,6 +306,14 @@ For the final complete candidate:
 
 Read [references/verification.md](references/verification.md) for the required
 checks and report fields.
+
+## Timing
+
+Use `scripts/stage_timer.py` to record each stage (start/end, seconds, note,
+parallel stages, cache hits, user review wait). Deliver `流程耗时记录.md`
+(and the JSON) beside the project so projects can be compared stage by stage.
+Validated v2.1 timing examples and the GPU playbook live in
+[references/gpu-workflow.md](references/gpu-workflow.md).
 
 ### 6. Approval Gate
 

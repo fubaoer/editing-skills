@@ -2,8 +2,8 @@
 name: rough-cut-execution-script
 description: Create formatting-audited, per-item confirmation-gated rough-cut execution scripts from interviews, voiceover, or documentary transcripts, including Word strikethrough and highlight handling and optional HTML review generation.
 metadata:
-  version: "1.2.0"
-  updated: "2026-12-28"
+  version: "1.2.1"
+  updated: "2026-12-29"
 ---
 
 # Rough-Cut Execution Script
@@ -20,11 +20,22 @@ The default deliverable is a draft rough-cut execution script delivered together
 
 1. Audit the supplied sources.
 2. For formatting-aware documents, build a character- or run-level format ledger and run the coverage gate described in [references/formatting-audit.md](references/formatting-audit.md).
+   In the local Codex workflow, also run the source-to-spoken bidirectional gate
+   (`scripts/validate_bidirectional_coverage.py` in `source-first-talking-video-rough-cut`):
+   every unstruck, non-visual, non-locator paragraph must be fully contained in
+   the spoken copy of its referenced section(s).
 3. Build the draft script and a short confirmation sheet using [references/confirmation-checklist.md](references/confirmation-checklist.md).
 4. In the local Codex video workflow, generate a per-item HTML review with
    `../source-first-talking-video-rough-cut/assets/review/build_project_review.py`
    when that skill is installed. A single chat-level approval is not sufficient
    for that workflow.
+   - Combine global rules into one `global-rules` card; keep every spoken
+     section as its own Pass / Revise row.
+   - Attach local source previews only to audible-risk/decision rows: keep
+     each preview 5–12 seconds around the risk window, never full section
+     blocks. Low-risk rows can be text-only.
+   - Show literal document text in the “脚本原话” column, not a silently
+     repaired spoken copy.
 5. Present the proposed deletion rule, format exclusions, segment order, duplicate choices, spoken/visual text split, draft spoken copy, and unresolved conflicts in the same response or document.
 6. Mark the script clearly as a draft awaiting approval.
 7. Ask the user to review every HTML item and pass or revise each one.
@@ -102,7 +113,10 @@ If the purpose is unclear and would materially change the order, ask before usin
 - Mark a paragraph as `fully_struck` when every non-whitespace character is struck. Never use a fully struck paragraph as spoken source.
 - Treat red text, 花字, title cards, and closing copy as visual text unless the user confirms otherwise.
 - Treat speaker labels and timecodes as source locators. Do not include them in spoken copy.
-- If removing strikethrough creates a grammatical fragment, make the minimum repair needed to reconnect the sentence. Do not silently rewrite the speaker's meaning.
+- If removing strikethrough creates a grammatical fragment, prefer keeping the
+  unstruck words. A repair may normalize punctuation or reconnect grammar but
+  must not silently delete any unstruck word or clause. Any proposed deletion
+  of unstruck text needs its own explicit HTML review item; default is KEEP.
 - Unstruck repeated material is eligible source. Do not remove it merely because it repeats another section. List the duplicate and obtain user approval before deletion, or retain it as an intentional recap.
 - Preserve provenance for every retained line: source paragraph, source locator, and whether any internal words were removed.
 
@@ -135,6 +149,8 @@ Before delivery, verify:
 - Names, brands, pronouns, and numbers are consistent.
 - Ambiguous or missing source lines are listed rather than invented.
 - The format coverage validator has no errors. See [references/formatting-audit.md](references/formatting-audit.md).
+- The bidirectional coverage gate (`validate_bidirectional_coverage.py`) reports
+  no omitted unstruck paragraphs.
 
 ## After footage editing
 

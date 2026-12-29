@@ -346,6 +346,7 @@ HTML 必须逐项展示：
 - 记录 SHA-256。
 - 记录文件路径和时长。
 - 后续气口精修不从原片重讲内容。
+- **审批通过即生成精修交接包**（`scripts/build_finecut_handoff.py`，复用刚验证过的整片反向转写与音频，不重跑 Whisper）：`source_transcript.json`、`draft_segments.json`、`analysis.json`/`report.md`、`filler_candidates.json`；可选把高质量缓存分片 `stream copy` 拼成 `finecut_master.mkv`。若粗剪后续有修改，旧交接包作废并在新冻结版上重生成。
 
 ## 13. 阶段 9：气口和停顿精修
 

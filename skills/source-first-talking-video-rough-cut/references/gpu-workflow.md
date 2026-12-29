@@ -140,3 +140,38 @@ Required fixes:
 * Validate “script target vs spoken” with literal document text, and add a
   sentence-level check (script sentences vs final reverse transcript) at
   delivery.
+
+## 7. Fine-cut handoff (approval -> fine-cut starts in seconds)
+
+Once the rough cut is approved, do **not** re-run `video_pause_tool analyze`
+(which re-extracts audio and re-runs Whisper). Build the handoff from what the
+rough-cut pass already produced:
+
+```powershell
+python scripts/build_finecut_handoff.py `
+  --input approved_rough_cut.mp4 `
+  --transcript work/rough_cut_reverse_medium_gpu.json `
+  --output-dir fine_cut/handoff `
+  --audio-wav work/rough_cut_audio_16k_mono.wav `
+  --max-phrase-gap 0.30 `
+  --parts-dir work/.gpu_cache_v1/parts `
+  --plan work/source_range_plan_normalized.json `
+  --master-out fine_cut/handoff/finecut_master.mkv
+```
+
+* `source_transcript.json` is converted from the faster-whisper reverse JSON
+  (same schema as `video_pause_tool analyze`).
+* `draft_segments.json` / `analysis.json` / `report.md` contain ≥0.30s pause
+  candidates; `finecut_master.mkv` concatenates high-quality cached parts with
+  `-c:v copy -c:a copy` (no transcode).
+* Measured (623s film, 33 parts): conversion 0.01s + audio reuse 0.05s +
+  analysis 0.04s + master concat 2.14s = **2.46s total** (vs ~3 min for
+  `analyze` re-transcription).
+* Always run the script-aligned pass (`plan_script_filler_removals.py`); if all
+  candidates are KEEP_MORE (0 SAFE), apply no content deletion and record it.
+* Protect clip/section boundaries and question/emphasis pauses before trimming:
+  this run kept 16 protected gaps out of 47 candidates, cut 31 gaps ≥0.25s,
+  removing 18.64s (625.33 → 606.53s) with CRF18 render from the master.
+* After rendering fine-cut: decode, blackdetect, GPU medium reverse; compare
+  normalized text with approved rough transcript; verify every required anchor
+  is still present; harmlessly explain ASR variants separately from real loss.

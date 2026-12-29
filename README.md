@@ -47,6 +47,7 @@ skills/
 8. GPU 优先（用户要求且环境可用时）：faster-whisper CUDA float16 做源片/整片反向转写；`render_gpu_plan.py`（Windows Media Foundation `h264_mf -hw_encoding true`）做硬件渲染；必须通过解码/黑帧并与 CPU x264 版做 SSIM/PSNR 对比。
 9. 候选片段局部复听用 GPU small；完整反向转写只对冻结候选跑一次；改切点只修对应 render atom + 重跑一次整片验证。
 10. 从头重跑/不用旧缓存时，不继承旧确认版、旧修复决定、旧计划/渲染/转写；用 `stage_timer.py` 记录并交付 `流程耗时记录.md`。
+11. 粗剪审批通过即生成精修交接包（`build_finecut_handoff.py`）：复用粗剪整片反向转写与音频，不重跑 Whisper；可选 stream-copy 拼高码率 `finecut_master.mkv` 供精修使用。
 
 ## v2.1 新增工具
 
@@ -56,6 +57,7 @@ skills/
 | `.../scripts/validate_bidirectional_coverage.py` | 双向防漏校验：未划线内容不得遗漏（原校验无法发现漏句） |
 | `.../scripts/render_gpu_plan.py` | GPU 优先渲染（h264_mf 硬件编码；同源范围计划格式） |
 | `.../scripts/stage_timer.py` | 逐阶段开始/结束/用时记录，生成 `流程耗时记录.md` |
+| `.../scripts/build_finecut_handoff.py` | 审批后秒级生成精修交接包（复用反向转写；可选无转码母版拼接） |
 | `.../references/gpu-workflow.md` | GPU 转写/渲染实测数据、环境配置、评审提效与防漏事故复盘 |
 
 ## 环境
